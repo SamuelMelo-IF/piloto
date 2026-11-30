@@ -36,3 +36,23 @@ def dia_semana(request, numero):
         dia = 'Número inválido! Informe um número de 1 a 7.'
 
     return render(request, 'dia_semana.html', {'dia': dia})
+
+
+def dia_semana(request, numero):
+
+    dias = {
+        1: 'Domingo',
+        2: 'Segunda-feira',
+        3: 'Terça-feira',
+        4: 'Quarta-feira',
+        5: 'Quinta-feira',
+        6: 'Sexta-feira',
+        7: 'Sábado'
+    }
+
+    if numero in dias:
+        dia = dias[numero]
+    else:
+        dia = 'Número inválido! Informe um número de 1 a 7.'
+
+    return render(request, 'dia_semana.html', {'dia': dia})
