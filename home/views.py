@@ -17,3 +17,22 @@ def exibir_item(request, id):
 
 def perfil(request, usuario):
     return render(request, 'perfil.html', {'usuario': usuario})
+
+def dia_semana(request, numero):
+
+    dias = {
+        1: 'Segunda-feira',
+        2: 'Terça-feira',
+        3: 'Quarta-feira',
+        4: 'Quinta-feira',
+        5: 'Sexta-feira',
+        6: 'Sábado',
+        7: 'Domingo'
+    }
+
+    if numero in dias:
+        dia = dias[numero]
+    else:
+        dia = 'Número inválido! Informe um número de 1 a 7.'
+
+    return render(request, 'dia_semana.html', {'dia': dia})
